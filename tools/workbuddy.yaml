@@ -1,0 +1,14 @@
+display_name: 报告验收与复核
+display_name_en: Report Acceptance Review
+description_zh: 对照原始要求逐项验收报告，复算关键数字，定位证据缺口，生成可转发的返修清单和离线复验单。
+description_en: Check reports against the brief, recalculate key figures, trace evidence gaps and compare revisions in an offline review sheet.
+examples_zh:
+  - "请按任务书验收这份调研报告，列出遗漏、证据位置和返修要求。"
+  - "对照订单底稿复算季度增长率，指出哪些结论可以直接引用。"
+  - "对照上次验收记录复查修订稿，生成可打印的复验单。"
+examples_en:
+  - "Check this research report against the brief and list missing items with evidence."
+  - "Recalculate quarterly growth from the order data and flag unsupported claims."
+  - "Compare the revision with the previous review and produce a printable review sheet."
+version: 1.0.0
+author: "H8AB"

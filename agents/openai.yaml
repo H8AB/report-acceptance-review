@@ -1,0 +1,4 @@
+interface:
+  display_name: "报告验收与复核"
+  short_description: "对照原始需求逐项验收已有报告，定位证据缺口、数据错误与修改办法"
+  default_prompt: "请用 $report-acceptance-review 对照我的原始要求验收这份报告，列出证据、问题、影响和可以直接发给作者的修改要求。"

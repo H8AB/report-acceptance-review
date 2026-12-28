@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>@@title@@ · 验收单</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#192f3a;--muted:#516774;--teal:#06675e;--line:#d9e2e2;--paper:#fff;--bg:#f3f6f5}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Segoe UI","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{max-width:1100px;margin:0 auto;padding:24px 36px 48px}
+header,section,.bar,.meta,.tools,.stats,.row{display:flex;align-items:center;gap:12px}
+header,.bar,.row{justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:2px solid var(--ink);padding:0 0 14px;font-weight:700}
+header span{display:inline-block;letter-spacing:2px}
+a{color:var(--teal);text-underline-offset:3px}
+button,input{font:inherit;border:1px solid #c5d3d4;border-radius:6px;padding:6px 13px;background:white;color:var(--ink);font-size:14px;max-width:100%}
+button{cursor:pointer}button:hover,button:focus{color:var(--teal);border-color:var(--teal)}
+small,footer,.muted{color:var(--muted);font-size:13px;font-weight:400}
+small{display:block}
+h1,h2,h3,p,dl{margin:0}
+h1{font-size:clamp(25px,3vw,36px);line-height:1.35;letter-spacing:-.7px;margin:22px 0 12px}
+h2{font-size:21px} h3{font-size:18px;line-height:1.5;margin:10px 0 12px}
+.meta{flex-wrap:wrap;gap:10px}
+.tag{display:inline-flex;align-items:center;white-space:nowrap;border-radius:5px;padding:2px 9px;font-size:13px;font-weight:650}
+.ok{background:#dff3eb;color:#095f4d}.bad{color:#9d331e;background:#ffe9e1}.warn{color:#80520d;background:#fff1d2}.neutral{color:#36516a;background:#e5edf6}
+section{align-items:stretch;background:#133940;color:white;border-radius:12px;margin:22px 0 14px}
+.lead{padding:24px 26px;flex:1}.lead strong{color:#a3e3d6;font-weight:500;font-size:14px}.lead p{margin-top:7px;font-size:17px}
+.numbers{display:flex;flex-direction:column;justify-content:center;padding:18px 26px;min-width:37%;border-left:1px solid #ffffff36}
+.numbers small{color:#c2ddd9}.stats{justify-content:space-between;margin-top:6px;gap:16px}
+.stats strong,.stats span{display:block;text-align:center}
+.stats strong{font-size:26px;line-height:1.4;font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;color:#e1efec}
+.bar{margin:28px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+article,.sheet,aside{border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+article{padding:20px 22px;scroll-margin-top:15px}
+article:only-child{grid-column:1 / -1}
+article:target{border-color:var(--teal);outline:2px solid #6ccabe60}
+dl{display:grid;grid-template-columns:auto 1fr;gap:7px 13px;font-size:14px}
+dt{color:var(--muted)}dd{margin:0}
+.sheet{overflow:hidden}
+table{border-spacing:0;table-layout:fixed;width:100%;text-align:left;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:12px 15px;vertical-align:top}
+th{font-weight:600;background:#e5eeec;color:#3c5555}
+th:first-child{width:10%}th:nth-child(2){width:30%}th:nth-child(3){width:15%}
+td small{margin-top:3px;font-size:12px}
+td a{display:inline-block;margin:4px 5px 0 0;font-size:13px}
+tbody tr:last-child td{border:0}
+tbody tr:hover{background:#f5faf9}
+.tools{font-size:14px;flex-wrap:wrap}
+input[type=checkbox]{accent-color:var(--teal);vertical-align:middle}
+#empty{padding:18px}
+aside{margin:28px 0 16px;padding:18px 22px;border-left:4px solid var(--teal)}
+aside p{margin-top:10px;white-space:pre-wrap}
+footer{border-top:1px solid var(--line);padding:14px 0 0;margin-top:24px}
+[hidden]{display:none!important}
+.changes{margin-top:12px}
+.changes h3{margin-top:0}
+.lead p,dd,td:last-child{white-space:pre-wrap}
+#status{background:white;max-width:100%;font:inherit;color:var(--ink);border:1px solid #c5d3d4;border-radius:6px;padding:6px}
+@media screen and (max-width:760px){
+main{padding:14px 15px 28px}
+section{display:block}
+.lead,.numbers,article,aside{padding:16px}
+.numbers{border-top:1px solid #ffffff36;border-left:0;min-width:0}
+.stats{gap:4px}.grid{grid-template-columns:minmax(0,1fr)}
+thead{display:none}table,tbody,tr,td{display:block;width:100%}tr{padding:12px 15px;border-bottom:1px solid var(--line)}
+td{padding:3px 0;border:none}td:first-child,td:first-child small,td:nth-child(3) div{display:inline-block}
+td small,td:nth-child(3) div{margin-left:6px}td:nth-child(2){font-weight:600}
+td:nth-child(4){font-size:14px}#search{width:165px}
+}
+@media print{
+body{background:white;font-size:10pt}main{padding:0}header button,.tools,#copy,#empty,#nshow{display:none!important}
+article,aside,tr,section{break-inside:avoid}article{margin-bottom:10px}.grid{display:block}
+section{color:var(--ink);background:white;border:1px solid var(--line)}
+.lead strong,.numbers small,.stats span{color:var(--ink)}
+tbody tr[hidden]{display:table-row!important}*{print-color-adjust:exact}
+@page{margin:14mm}
+}
+</style>
+</head>
+<body>
+<main>
+<header><span>报告验收单</span><button onclick="window.print()">打印全部 / 存为 PDF</button></header>
+<h1>@@title@@</h1>
+
+<section>
+<div class="lead"><strong>使用风险　@@warning@@</strong><p>@@usage@@</p></div>
+<div class="numbers"><div class="meta"><b>需求符合度</b> @@verdict@@ <small>依据 · @@basis@@</small></div><small>必需项 @@must@@ 条　另有偏好 @@prefer@@ 条</small><div class="stats">@@stats@@</div></div>
+</section>
+<p class="muted"><b>核查范围　</b>@@scope@@</p>
+@@changes@@
+<div class="bar"><h2>问题与处理办法</h2><small>@@summary@@</small></div>
+<div class="grid">@@issues@@</div>
+<div @@hide_table@@>
+<div class="bar"><h2>逐项验收 <small id="nshow" style="display:inline"></small></h2>
+<div class="tools"><input type="search" id="search" placeholder="查找要求或证据" aria-label="查找要求或证据"><select id="status" aria-label="按验收结果筛选"><option value="">全部结果</option><option>未满足</option><option>部分满足</option><option>待核实</option><option>满足</option></select><label><input type="checkbox" id="only"> 只看需关注项</label><button id="clear">重置</button></div></div>
+<div class="sheet">
+<table><thead><tr><th>编号</th><th>验收要求与来源</th><th>结果与关联</th><th>核查证据</th></tr></thead><tbody>@@rows@@</tbody></table>
+<div hidden id="empty">未找到匹配条目，请修改筛选条件。</div></div></div>
+<p @@hide_none@@ style="margin-top:20px">未获得可逐项对照的原要求。本次仅检查报告自身质量。</p>
+<aside @@hide_reply@@><div class="row"><h2>给报告作者的反馈</h2><button id="copy">复制反馈</button></div><p id="reply">@@reply@@</p></aside>
+<footer>验收结论仅适用于上列版本和核查范围。需求符合度按必需项判定，使用风险另列。筛选只改变表格显示，打印保留全部条目。</footer>
+</main>
+<script>
+const get=id=>document.getElementById(id), items=[...document.querySelectorAll('tbody tr')];
+function refresh(){
+ const q=get('search').value.trim().toLowerCase();
+ const state=get('status').value;
+ let n=0;
+ for (const row of items){
+   row.hidden=(state!=='' && row.querySelector('.tag').textContent!==state)||(get('only').checked && row.dataset.flag!=='1')||!row.textContent.toLowerCase().includes(q);
+   if(!row.hidden)n++;
+ }
+ get('nshow').textContent='（'+n+' / '+items.length+'）';
+ get('empty').hidden=n!==0;
+}
+get('search').oninput=get('only').onchange=get('status').onchange=refresh;
+get('clear').onclick=()=>{get('search').value='';get('only').checked=false;get('status').value='';refresh()};
+get('copy').onclick=async()=>{
+ try {await navigator.clipboard.writeText(get('reply').textContent);get('copy').textContent='已复制'}
+ catch(e){ const range=document.createRange();range.selectNodeContents(get('reply'));getSelection().removeAllRanges();getSelection().addRange(range);get('copy').textContent='已选中，请手动复制'}
+};
+refresh();
+</script>
+</body>
+</html>
